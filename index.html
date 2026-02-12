@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Aly 💖</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #e6b8c4;
+    margin: 0;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+.slide {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.6s ease;
+    width: 100%;
+}
+
+.slide.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+button {
+    padding: 12px 25px;
+    border-radius: 30px;
+    border: none;
+    margin: 10px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#yes-button { background:#ff4081; color:white; }
+#no-button { background:#f8bbd0; }
+
+.gif {
+    width: 35vw;
+    max-width: 160px;
+    margin: 10px;
+}
+
+/* FINAL AREA */
+#final-area {
+    position: relative;
+    z-index: 5000;
+    width: 90%;
+    max-width: 700px;
+    margin: auto;
+}
+
+.heart-text {
+    margin-top: 20px;
+    line-height: 1.7;
+    font-size: 16px;
+}
+
+/* CELEBRATION GIFS */
+.celebrate {
+    position: fixed;
+    width: 16vw;
+    max-width: 140px;
+    z-index: 200;
+}
+
+/* POPUP */
+.popup-no {
+    position: fixed;
+    width: 22vw;
+    max-width: 120px;
+    z-index: 200;
+}
+
+/* CONFETTI */
+#confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 50;
+    pointer-events: none;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+
+    h1 { font-size: 22px; }
+
+    .heart-text {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .celebrate { width: 90px; }
+    .popup-no { width: 90px; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<audio id="bg-music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SLIDES -->
+
+<div id="slide1" class="slide active">
+    <img class="gif" src="hello.gif">
+    <h1>Hello 💕</h1>
+    <button onclick="nextSlide()">Start</button>
+</div>
+
+<div id="slide2" class="slide">
+    <img class="gif" src="mochi.gif">
+    <p id="nameText"></p>
+    <p>On this special day, I want to ask you something from the heart...</p>
+    <button onclick="nextSlide()">Continue</button>
+</div>
+
+<div id="slide3" class="slide">
+    <img class="gif" src="erm.gif">
+    <h2>Will you be my Valentine? 💖</h2>
+    <button id="yes-button" onclick="sayYes()">Yes 💕</button>
+    <button id="no-button" onclick="showNoPopups()">No 🙈</button>
+</div>
+
+<div id="slide4" class="slide">
+    <div id="final-area">
+        <h1>Happy Valentine's Day, Aly! 🤍</h1>
+
+        <div class="heart-text">
+              This Valentine’s Day, I just want to remind you  
+           how much you mean to me. Every love story may be  
+         beautiful, but ours will always be my favorite  
+       because it is filled with moments that feel  
+         genuine, warm, and unforgettable.  
+           Being with you feels like coming home,  
+             a place where I am safe, understood,  
+               and truly happy.  
+             You make my heart smile in ways  
+           words can barely explain, and every  
+         moment with you is something  
+       I treasure deeply.
+        </div>
+    </div>
+</div>
+
+<script>
+
+const name = "Aly";
+document.getElementById("nameText").innerText = "Dear " + name + ",";
+
+let currentSlide = 1;
+
+function nextSlide() {
+    document.getElementById("slide" + currentSlide).classList.remove("active");
+    currentSlide++;
+    document.getElementById("slide" + currentSlide).classList.add("active");
+}
+
+/* NO BUTTON */
+function showNoPopups() {
+    for (let i = 0; i < 6; i++) {
+        const img = document.createElement("img");
+        img.src = "no-popup.gif";
+        img.className = "popup-no";
+        img.style.top = Math.random() * (window.innerHeight - 150) + "px";
+        img.style.left = Math.random() * (window.innerWidth - 150) + "px";
+        document.body.appendChild(img);
+        setTimeout(() => img.remove(), 1000);
+    }
+}
+
+/* YES BUTTON */
+function sayYes() {
+    document.getElementById("bg-music").play().catch(()=>{});
+    nextSlide();
+    placeCelebrateGIFs();
+    startInfiniteConfetti();
+}
+
+/* PERFECT BALANCED PLACEMENT */
+function placeCelebrateGIFs() {
+
+    const gifs = [
+        "celebrate1.gif",
+        "celebrate2.gif",
+        "celebrate3.gif",
+        "celebrate4.gif",
+        "celebrate5.gif",
+        "celebrate6.gif",
+        "celebrate7.gif"
+    ];
+
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+
+    const positions = [
+        {x: w*0.18, y: h*0.18},  // top-left
+        {x: w*0.75, y: h*0.18},  // top-right
+        {x: w*0.10, y: h*0.45},  // mid-left
+        {x: w*0.80, y: h*0.45},  // mid-right
+        {x: w*0.15, y: h*0.75},  // bottom-left
+        {x: w*0.75, y: h*0.75},  // bottom-right
+        {x: w*0.45, y: h*0.82}   // center-bottom
+    ];
+
+    gifs.forEach((src, i) => {
+        const img = document.createElement("img");
+        img.src = src;
+        img.className = "celebrate";
+        img.style.left = positions[i].x + "px";
+        img.style.top = positions[i].y + "px";
+        document.body.appendChild(img);
+    });
+}
+
+/* CONTINUOUS CONFETTI */
+function startInfiniteConfetti() {
+
+    const canvas = document.getElementById("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const pieces = [];
+    const colors = ["#ff4081","#ffeb3b","#4caf50","#2196f3","#ff5722","#9c27b0"];
+
+    for (let i = 0; i < 150; i++) {
+        pieces.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            size: Math.random() * 8 + 4,
+            speed: Math.random() * 2 + 1,
+            drift: Math.random() * 2 - 1,
+            color: colors[Math.floor(Math.random() * colors.length)]
+        });
+    }
+
+    function animate() {
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+
+        pieces.forEach(p => {
+            p.y += p.speed;
+            p.x += p.drift;
+
+            if (p.y > canvas.height) {
+                p.y = -10;
+                p.x = Math.random() * canvas.width;
+            }
+
+            ctx.fillStyle = p.color;
+            ctx.fillRect(p.x, p.y, p.size, p.size*0.4);
+        });
+
+        requestAnimationFrame(animate);
+    }
+
+    animate();
+}
+
+</script>
+
+</body>
+</html>
